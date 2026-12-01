@@ -1,0 +1,11 @@
+# Render Blueprint：在 Render 選 New → Blueprint，指到這個 GitHub repo 就會自動照這份設定建立服務
+services:
+  - type: web
+    name: dafuwon-3d
+    runtime: node
+    rootDir: server
+    plan: free              # 想要不休眠、不被重啟就改成 starter（約 US$7/月）
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true        # 每次 push 到 GitHub 都會自動重新部署（重新部署時進行中的遊戲會中斷）

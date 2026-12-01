@@ -1,0 +1,2879 @@
+{
+ "regions": {
+  "africa": {
+   "name": "非洲",
+   "color": "#f3dfb5"
+  },
+  "oceania": {
+   "name": "大洋洲",
+   "color": "#cde6fb"
+  },
+  "asia": {
+   "name": "亞洲",
+   "color": "#f6c9c9"
+  },
+  "america": {
+   "name": "美洲",
+   "color": "#cfeccf"
+  },
+  "europe": {
+   "name": "歐洲",
+   "color": "#e0d4f5"
+  }
+ },
+ "regionsTW": {
+  "africa": "台北市",
+  "oceania": "新北市",
+  "asia": "台南市",
+  "america": "高雄市",
+  "europe": "台中市"
+ },
+ "gems": {
+  "ruby": {
+   "name": "紅寶石",
+   "color": "#e0314b"
+  },
+  "sapphire": {
+   "name": "藍寶石",
+   "color": "#2f5fd0"
+  },
+  "emerald": {
+   "name": "綠寶石",
+   "color": "#1fa971"
+  },
+  "topaz": {
+   "name": "黃寶石",
+   "color": "#f2c200"
+  }
+ },
+ "palette": [
+  {
+   "n": "紅",
+   "c": "#e74c3c"
+  },
+  {
+   "n": "藍",
+   "c": "#3498db"
+  },
+  {
+   "n": "綠",
+   "c": "#2ecc71"
+  },
+  {
+   "n": "黃",
+   "c": "#e6a800"
+  },
+  {
+   "n": "紫",
+   "c": "#8e44ad"
+  },
+  {
+   "n": "粉",
+   "c": "#ff7eb6"
+  },
+  {
+   "n": "橘",
+   "c": "#f26d1b"
+  },
+  {
+   "n": "棕",
+   "c": "#8d5524"
+  }
+ ],
+ "levels": [
+  "E",
+  "D",
+  "C",
+  "B",
+  "A",
+  "S"
+ ],
+ "levelNames": [
+  "平地",
+  "樓房",
+  "公寓",
+  "大樓",
+  "住宅區",
+  "商業區"
+ ],
+ "winAssets": 200000,
+ "picNames": [
+  "翼龍",
+  "血眼怪",
+  "食人花",
+  "鯊魚人",
+  "雞蛇獸",
+  "老鼠",
+  "史萊姆",
+  "紫蛇",
+  "白狼",
+  "風精靈",
+  "法老守衛",
+  "火焰精靈"
+ ],
+ "maps": {
+  "classic": {
+   "id": "classic",
+   "name": "經典",
+   "desc": "27 格：外圈加一條中線，兩端是三角岔路",
+   "bounds": {
+    "x0": -3,
+    "x1": 3,
+    "y0": -3,
+    "y1": 3
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "name": "起點",
+     "x": 0,
+     "y": 0,
+     "type": "start",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "起點"
+    },
+    {
+     "id": 1,
+     "name": "印度",
+     "x": -3,
+     "y": 3,
+     "type": "land",
+     "region": "asia",
+     "price": 1400,
+     "toll": 140,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "白河區"
+    },
+    {
+     "id": 2,
+     "name": "中國",
+     "x": -2,
+     "y": 3,
+     "type": "land",
+     "region": "asia",
+     "price": 1650,
+     "toll": 165,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "安平區"
+    },
+    {
+     "id": 3,
+     "name": "日本",
+     "x": -1,
+     "y": 3,
+     "type": "land",
+     "region": "asia",
+     "price": 1900,
+     "toll": 190,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "永康區"
+    },
+    {
+     "id": 4,
+     "name": "股市",
+     "x": 0,
+     "y": 3,
+     "type": "stock",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "股市"
+    },
+    {
+     "id": 5,
+     "name": "澳洲",
+     "x": 1,
+     "y": 3,
+     "type": "land",
+     "region": "oceania",
+     "price": 1800,
+     "toll": 180,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "板橋區"
+    },
+    {
+     "id": 6,
+     "name": "斐濟",
+     "x": 2,
+     "y": 3,
+     "type": "land",
+     "region": "oceania",
+     "price": 1550,
+     "toll": 155,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "淡水區"
+    },
+    {
+     "id": 7,
+     "name": "帛琉",
+     "x": 3,
+     "y": 3,
+     "type": "land",
+     "region": "oceania",
+     "price": 1700,
+     "toll": 170,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "土城區"
+    },
+    {
+     "id": 8,
+     "name": "黃寶石",
+     "x": 3,
+     "y": 2,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "topaz",
+     "icon": null,
+     "sub": null,
+     "nameTW": "黃寶石"
+    },
+    {
+     "id": 9,
+     "name": "紐西蘭",
+     "x": 3,
+     "y": 1,
+     "type": "land",
+     "region": "oceania",
+     "price": 1550,
+     "toll": 155,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "新店區"
+    },
+    {
+     "id": 10,
+     "name": "義大利",
+     "x": 3,
+     "y": -1,
+     "type": "land",
+     "region": "europe",
+     "price": 1500,
+     "toll": 150,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "北屯區"
+    },
+    {
+     "id": 11,
+     "name": "綠寶石",
+     "x": 3,
+     "y": -2,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "emerald",
+     "icon": null,
+     "sub": null,
+     "nameTW": "綠寶石"
+    },
+    {
+     "id": 12,
+     "name": "德國",
+     "x": 3,
+     "y": -3,
+     "type": "land",
+     "region": "europe",
+     "price": 1750,
+     "toll": 175,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "西屯區"
+    },
+    {
+     "id": 13,
+     "name": "法國",
+     "x": 2,
+     "y": -3,
+     "type": "land",
+     "region": "europe",
+     "price": 1600,
+     "toll": 160,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "沙鹿區"
+    },
+    {
+     "id": 14,
+     "name": "英國",
+     "x": 1,
+     "y": -3,
+     "type": "land",
+     "region": "europe",
+     "price": 1850,
+     "toll": 185,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "清水區"
+    },
+    {
+     "id": 15,
+     "name": "股市",
+     "x": 0,
+     "y": -3,
+     "type": "stock",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "股市"
+    },
+    {
+     "id": 16,
+     "name": "美國",
+     "x": -1,
+     "y": -3,
+     "type": "land",
+     "region": "america",
+     "price": 2000,
+     "toll": 200,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "左營區"
+    },
+    {
+     "id": 17,
+     "name": "墨西哥",
+     "x": -2,
+     "y": -3,
+     "type": "land",
+     "region": "america",
+     "price": 1350,
+     "toll": 135,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "鼓山區"
+    },
+    {
+     "id": 18,
+     "name": "巴西",
+     "x": -3,
+     "y": -3,
+     "type": "land",
+     "region": "america",
+     "price": 1300,
+     "toll": 130,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "苓雅區"
+    },
+    {
+     "id": 19,
+     "name": "藍寶石",
+     "x": -3,
+     "y": -2,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "sapphire",
+     "icon": null,
+     "sub": null,
+     "nameTW": "藍寶石"
+    },
+    {
+     "id": 20,
+     "name": "加拿大",
+     "x": -3,
+     "y": -1,
+     "type": "land",
+     "region": "america",
+     "price": 1450,
+     "toll": 145,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "旗津區"
+    },
+    {
+     "id": 21,
+     "name": "泰國",
+     "x": -3,
+     "y": 1,
+     "type": "land",
+     "region": "asia",
+     "price": 1950,
+     "toll": 195,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "玉井區"
+    },
+    {
+     "id": 22,
+     "name": "紅寶石",
+     "x": -3,
+     "y": 2,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "ruby",
+     "icon": null,
+     "sub": null,
+     "nameTW": "紅寶石"
+    },
+    {
+     "id": 23,
+     "name": "南非",
+     "x": -2,
+     "y": 0,
+     "type": "land",
+     "region": "africa",
+     "price": 1250,
+     "toll": 125,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "士林區"
+    },
+    {
+     "id": 24,
+     "name": "奈及利亞",
+     "x": -1,
+     "y": 0,
+     "type": "land",
+     "region": "africa",
+     "price": 1400,
+     "toll": 140,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "大安區"
+    },
+    {
+     "id": 25,
+     "name": "埃及",
+     "x": 1,
+     "y": 0,
+     "type": "land",
+     "region": "africa",
+     "price": 1800,
+     "toll": 180,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "萬華區"
+    },
+    {
+     "id": 26,
+     "name": "肯亞",
+     "x": 2,
+     "y": 0,
+     "type": "land",
+     "region": "africa",
+     "price": 1450,
+     "toll": 145,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "信義區"
+    }
+   ],
+   "adj": [
+    [
+     24,
+     25
+    ],
+    [
+     2,
+     22
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     10,
+     26
+    ],
+    [
+     9,
+     11,
+     26
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     19,
+     21,
+     23
+    ],
+    [
+     20,
+     22,
+     23
+    ],
+    [
+     21,
+     1
+    ],
+    [
+     24,
+     21,
+     20
+    ],
+    [
+     23,
+     0
+    ],
+    [
+     0,
+     26
+    ],
+    [
+     25,
+     9,
+     10
+    ]
+   ]
+  },
+  "heart": {
+   "id": "heart",
+   "name": "愛心",
+   "desc": "29 格：愛心外圈＋中線；起點與股市各有三岔口；含樂透（1–49 號共用、每 10 輪開獎）與休（停留時己地免過路費）",
+   "bounds": {
+    "x0": 0,
+    "x1": 8,
+    "y0": 0,
+    "y1": 8
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "name": "起點",
+     "x": 4,
+     "y": 6,
+     "type": "start",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "起點"
+    },
+    {
+     "id": 1,
+     "name": "帛琉",
+     "x": 3,
+     "y": 7,
+     "type": "land",
+     "region": "oceania",
+     "price": 1700,
+     "toll": 170,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "板橋區"
+    },
+    {
+     "id": 2,
+     "name": "紐西蘭",
+     "x": 2,
+     "y": 8,
+     "type": "land",
+     "region": "oceania",
+     "price": 1550,
+     "toll": 155,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "淡水區"
+    },
+    {
+     "id": 3,
+     "name": "斐濟",
+     "x": 1,
+     "y": 7,
+     "type": "land",
+     "region": "oceania",
+     "price": 1550,
+     "toll": 155,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "土城區"
+    },
+    {
+     "id": 4,
+     "name": "紅寶石",
+     "x": 1,
+     "y": 6,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "ruby",
+     "icon": null,
+     "sub": null,
+     "nameTW": "紅寶石"
+    },
+    {
+     "id": 5,
+     "name": "澳洲",
+     "x": 0,
+     "y": 6,
+     "type": "land",
+     "region": "oceania",
+     "price": 1800,
+     "toll": 180,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "新店區"
+    },
+    {
+     "id": 6,
+     "name": "樂透",
+     "x": 0,
+     "y": 5,
+     "type": "lotto",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "🎟️",
+     "sub": "每號 500 元",
+     "nameTW": "樂透"
+    },
+    {
+     "id": 7,
+     "name": "埃及",
+     "x": 0,
+     "y": 4,
+     "type": "land",
+     "region": "africa",
+     "price": 1800,
+     "toll": 180,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "士林區"
+    },
+    {
+     "id": 8,
+     "name": "綠寶石",
+     "x": 1,
+     "y": 3,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "emerald",
+     "icon": null,
+     "sub": null,
+     "nameTW": "綠寶石"
+    },
+    {
+     "id": 9,
+     "name": "肯亞",
+     "x": 1,
+     "y": 2,
+     "type": "land",
+     "region": "africa",
+     "price": 1450,
+     "toll": 145,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "大安區"
+    },
+    {
+     "id": 10,
+     "name": "奈及利亞",
+     "x": 2,
+     "y": 1,
+     "type": "land",
+     "region": "africa",
+     "price": 1400,
+     "toll": 140,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "萬華區"
+    },
+    {
+     "id": 11,
+     "name": "南非",
+     "x": 3,
+     "y": 0,
+     "type": "land",
+     "region": "africa",
+     "price": 1250,
+     "toll": 125,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "信義區"
+    },
+    {
+     "id": 12,
+     "name": "股市",
+     "x": 4,
+     "y": 0,
+     "type": "stock",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "股市"
+    },
+    {
+     "id": 13,
+     "name": "美國",
+     "x": 5,
+     "y": 0,
+     "type": "land",
+     "region": "america",
+     "price": 2000,
+     "toll": 200,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "左營區"
+    },
+    {
+     "id": 14,
+     "name": "墨西哥",
+     "x": 6,
+     "y": 1,
+     "type": "land",
+     "region": "america",
+     "price": 1350,
+     "toll": 135,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "鼓山區"
+    },
+    {
+     "id": 15,
+     "name": "加拿大",
+     "x": 7,
+     "y": 2,
+     "type": "land",
+     "region": "america",
+     "price": 1450,
+     "toll": 145,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "苓雅區"
+    },
+    {
+     "id": 16,
+     "name": "黃寶石",
+     "x": 7,
+     "y": 3,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "topaz",
+     "icon": null,
+     "sub": null,
+     "nameTW": "黃寶石"
+    },
+    {
+     "id": 17,
+     "name": "巴西",
+     "x": 8,
+     "y": 4,
+     "type": "land",
+     "region": "america",
+     "price": 1300,
+     "toll": 130,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "旗津區"
+    },
+    {
+     "id": 18,
+     "name": "樂透",
+     "x": 8,
+     "y": 5,
+     "type": "lotto",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "🎟️",
+     "sub": "每號 500 元",
+     "nameTW": "樂透"
+    },
+    {
+     "id": 19,
+     "name": "泰國",
+     "x": 8,
+     "y": 6,
+     "type": "land",
+     "region": "asia",
+     "price": 1950,
+     "toll": 195,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "白河區"
+    },
+    {
+     "id": 20,
+     "name": "藍寶石",
+     "x": 7,
+     "y": 6,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "sapphire",
+     "icon": null,
+     "sub": null,
+     "nameTW": "藍寶石"
+    },
+    {
+     "id": 21,
+     "name": "印度",
+     "x": 7,
+     "y": 7,
+     "type": "land",
+     "region": "asia",
+     "price": 1400,
+     "toll": 140,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "安平區"
+    },
+    {
+     "id": 22,
+     "name": "日本",
+     "x": 6,
+     "y": 8,
+     "type": "land",
+     "region": "asia",
+     "price": 1900,
+     "toll": 190,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "永康區"
+    },
+    {
+     "id": 23,
+     "name": "中國",
+     "x": 5,
+     "y": 7,
+     "type": "land",
+     "region": "asia",
+     "price": 1650,
+     "toll": 165,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "玉井區"
+    },
+    {
+     "id": 24,
+     "name": "英國",
+     "x": 4,
+     "y": 5,
+     "type": "land",
+     "region": "europe",
+     "price": 1850,
+     "toll": 185,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "北屯區"
+    },
+    {
+     "id": 25,
+     "name": "法國",
+     "x": 4,
+     "y": 4,
+     "type": "land",
+     "region": "europe",
+     "price": 1600,
+     "toll": 160,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "西屯區"
+    },
+    {
+     "id": 26,
+     "name": "休",
+     "x": 4,
+     "y": 3,
+     "type": "rest",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "💤",
+     "sub": "停留免收過路費",
+     "nameTW": "休"
+    },
+    {
+     "id": 27,
+     "name": "德國",
+     "x": 4,
+     "y": 2,
+     "type": "land",
+     "region": "europe",
+     "price": 1750,
+     "toll": 175,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "沙鹿區"
+    },
+    {
+     "id": 28,
+     "name": "義大利",
+     "x": 4,
+     "y": 1,
+     "type": "land",
+     "region": "europe",
+     "price": 1500,
+     "toll": 150,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "清水區"
+    }
+   ],
+   "adj": [
+    [
+     1,
+     23,
+     24
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     11,
+     13,
+     28
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     0,
+     25
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     27,
+     12
+    ]
+   ]
+  },
+  "arrow": {
+   "id": "arrow",
+   "name": "箭矢",
+   "desc": "29 格：起點在中間，左邊是箭尾、右邊是箭頭，兩個迴圈相連；起點有四個方向，含兩個樂透、休、股市",
+   "bounds": {
+    "x0": 0,
+    "x1": 7,
+    "y0": 0,
+    "y1": 6
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "name": "起點",
+     "x": 3,
+     "y": 3,
+     "type": "start",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "起點"
+    },
+    {
+     "id": 1,
+     "name": "帛琉",
+     "x": 2,
+     "y": 4,
+     "type": "land",
+     "region": "oceania",
+     "price": 1700,
+     "toll": 170,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "板橋區"
+    },
+    {
+     "id": 2,
+     "name": "紐西蘭",
+     "x": 2,
+     "y": 5,
+     "type": "land",
+     "region": "oceania",
+     "price": 1550,
+     "toll": 155,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "淡水區"
+    },
+    {
+     "id": 3,
+     "name": "紅寶石",
+     "x": 1,
+     "y": 5,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "ruby",
+     "icon": null,
+     "sub": null,
+     "nameTW": "紅寶石"
+    },
+    {
+     "id": 4,
+     "name": "斐濟",
+     "x": 0,
+     "y": 5,
+     "type": "land",
+     "region": "oceania",
+     "price": 1550,
+     "toll": 155,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "土城區"
+    },
+    {
+     "id": 5,
+     "name": "澳洲",
+     "x": 0,
+     "y": 4,
+     "type": "land",
+     "region": "oceania",
+     "price": 1800,
+     "toll": 180,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "新店區"
+    },
+    {
+     "id": 6,
+     "name": "休",
+     "x": 1,
+     "y": 3,
+     "type": "rest",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "💤",
+     "sub": "停留免收過路費",
+     "nameTW": "休"
+    },
+    {
+     "id": 7,
+     "name": "美國",
+     "x": 0,
+     "y": 2,
+     "type": "land",
+     "region": "america",
+     "price": 2000,
+     "toll": 200,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "左營區"
+    },
+    {
+     "id": 8,
+     "name": "墨西哥",
+     "x": 0,
+     "y": 1,
+     "type": "land",
+     "region": "america",
+     "price": 1350,
+     "toll": 135,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "鼓山區"
+    },
+    {
+     "id": 9,
+     "name": "藍寶石",
+     "x": 1,
+     "y": 1,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "sapphire",
+     "icon": null,
+     "sub": null,
+     "nameTW": "藍寶石"
+    },
+    {
+     "id": 10,
+     "name": "巴西",
+     "x": 2,
+     "y": 1,
+     "type": "land",
+     "region": "america",
+     "price": 1300,
+     "toll": 130,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "苓雅區"
+    },
+    {
+     "id": 11,
+     "name": "加拿大",
+     "x": 2,
+     "y": 2,
+     "type": "land",
+     "region": "america",
+     "price": 1450,
+     "toll": 145,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "旗津區"
+    },
+    {
+     "id": 12,
+     "name": "中國",
+     "x": 4,
+     "y": 4,
+     "type": "land",
+     "region": "asia",
+     "price": 1650,
+     "toll": 165,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "白河區"
+    },
+    {
+     "id": 13,
+     "name": "日本",
+     "x": 4,
+     "y": 5,
+     "type": "land",
+     "region": "asia",
+     "price": 1900,
+     "toll": 190,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "安平區"
+    },
+    {
+     "id": 14,
+     "name": "綠寶石",
+     "x": 5,
+     "y": 5,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "emerald",
+     "icon": null,
+     "sub": null,
+     "nameTW": "綠寶石"
+    },
+    {
+     "id": 15,
+     "name": "印度",
+     "x": 5,
+     "y": 6,
+     "type": "land",
+     "region": "asia",
+     "price": 1400,
+     "toll": 140,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "永康區"
+    },
+    {
+     "id": 16,
+     "name": "泰國",
+     "x": 6,
+     "y": 6,
+     "type": "land",
+     "region": "asia",
+     "price": 1950,
+     "toll": 195,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "玉井區"
+    },
+    {
+     "id": 17,
+     "name": "樂透",
+     "x": 7,
+     "y": 6,
+     "type": "lotto",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "🎟️",
+     "sub": "每號 500 元",
+     "nameTW": "樂透"
+    },
+    {
+     "id": 18,
+     "name": "英國",
+     "x": 7,
+     "y": 5,
+     "type": "land",
+     "region": "europe",
+     "price": 1850,
+     "toll": 185,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "北屯區"
+    },
+    {
+     "id": 19,
+     "name": "法國",
+     "x": 7,
+     "y": 4,
+     "type": "land",
+     "region": "europe",
+     "price": 1600,
+     "toll": 160,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "西屯區"
+    },
+    {
+     "id": 20,
+     "name": "股市",
+     "x": 6,
+     "y": 3,
+     "type": "stock",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "股市"
+    },
+    {
+     "id": 21,
+     "name": "德國",
+     "x": 7,
+     "y": 2,
+     "type": "land",
+     "region": "europe",
+     "price": 1750,
+     "toll": 175,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "沙鹿區"
+    },
+    {
+     "id": 22,
+     "name": "義大利",
+     "x": 7,
+     "y": 1,
+     "type": "land",
+     "region": "europe",
+     "price": 1500,
+     "toll": 150,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "清水區"
+    },
+    {
+     "id": 23,
+     "name": "樂透",
+     "x": 7,
+     "y": 0,
+     "type": "lotto",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "🎟️",
+     "sub": "每號 500 元",
+     "nameTW": "樂透"
+    },
+    {
+     "id": 24,
+     "name": "南非",
+     "x": 6,
+     "y": 0,
+     "type": "land",
+     "region": "africa",
+     "price": 1250,
+     "toll": 125,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "士林區"
+    },
+    {
+     "id": 25,
+     "name": "埃及",
+     "x": 5,
+     "y": 0,
+     "type": "land",
+     "region": "africa",
+     "price": 1800,
+     "toll": 180,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "大安區"
+    },
+    {
+     "id": 26,
+     "name": "黃寶石",
+     "x": 5,
+     "y": 1,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "topaz",
+     "icon": null,
+     "sub": null,
+     "nameTW": "黃寶石"
+    },
+    {
+     "id": 27,
+     "name": "肯亞",
+     "x": 4,
+     "y": 1,
+     "type": "land",
+     "region": "africa",
+     "price": 1450,
+     "toll": 145,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "萬華區"
+    },
+    {
+     "id": 28,
+     "name": "奈及利亞",
+     "x": 4,
+     "y": 2,
+     "type": "land",
+     "region": "africa",
+     "price": 1400,
+     "toll": 140,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "信義區"
+    }
+   ],
+   "adj": [
+    [
+     1,
+     11,
+     12,
+     28
+    ],
+    [
+     0,
+     2,
+     6
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7,
+     1,
+     11
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     10,
+     0,
+     6
+    ],
+    [
+     0,
+     13
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     18,
+     20,
+     21
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     20,
+     22,
+     19
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     27,
+     0
+    ]
+   ]
+  },
+  "bullet": {
+   "id": "bullet",
+   "name": "子彈",
+   "desc": "30 格：上下各一個起點，左邊是外弧加中線的迴圈，右邊是彈頭（尖端是樂透）；含樂透、休、股市與命運（隨機發生牌效果）",
+   "bounds": {
+    "x0": 0,
+    "x1": 6,
+    "y0": 0,
+    "y1": 6
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "name": "起點",
+     "x": 2,
+     "y": 6,
+     "type": "start",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "起點"
+    },
+    {
+     "id": 1,
+     "name": "奈及利亞",
+     "x": 1,
+     "y": 6,
+     "type": "land",
+     "region": "africa",
+     "price": 1400,
+     "toll": 140,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "士林區"
+    },
+    {
+     "id": 2,
+     "name": "埃及",
+     "x": 3,
+     "y": 6,
+     "type": "land",
+     "region": "africa",
+     "price": 1800,
+     "toll": 180,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "大安區"
+    },
+    {
+     "id": 3,
+     "name": "南非",
+     "x": 4,
+     "y": 6,
+     "type": "land",
+     "region": "africa",
+     "price": 1250,
+     "toll": 125,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "萬華區"
+    },
+    {
+     "id": 4,
+     "name": "斐濟",
+     "x": 5,
+     "y": 6,
+     "type": "land",
+     "region": "oceania",
+     "price": 1550,
+     "toll": 155,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "板橋區"
+    },
+    {
+     "id": 5,
+     "name": "紅寶石",
+     "x": 6,
+     "y": 6,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "ruby",
+     "icon": null,
+     "sub": null,
+     "nameTW": "紅寶石"
+    },
+    {
+     "id": 6,
+     "name": "肯亞",
+     "x": 0,
+     "y": 5,
+     "type": "land",
+     "region": "africa",
+     "price": 1450,
+     "toll": 145,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "信義區"
+    },
+    {
+     "id": 7,
+     "name": "美國",
+     "x": 2,
+     "y": 5,
+     "type": "land",
+     "region": "america",
+     "price": 2000,
+     "toll": 200,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "左營區"
+    },
+    {
+     "id": 8,
+     "name": "紐西蘭",
+     "x": 6,
+     "y": 5,
+     "type": "land",
+     "region": "oceania",
+     "price": 1550,
+     "toll": 155,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "淡水區"
+    },
+    {
+     "id": 9,
+     "name": "綠寶石",
+     "x": 0,
+     "y": 4,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "emerald",
+     "icon": null,
+     "sub": null,
+     "nameTW": "綠寶石"
+    },
+    {
+     "id": 10,
+     "name": "墨西哥",
+     "x": 2,
+     "y": 4,
+     "type": "land",
+     "region": "america",
+     "price": 1350,
+     "toll": 135,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "鼓山區"
+    },
+    {
+     "id": 11,
+     "name": "澳洲",
+     "x": 5,
+     "y": 4,
+     "type": "land",
+     "region": "oceania",
+     "price": 1800,
+     "toll": 180,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "土城區"
+    },
+    {
+     "id": 12,
+     "name": "帛琉",
+     "x": 6,
+     "y": 4,
+     "type": "land",
+     "region": "oceania",
+     "price": 1700,
+     "toll": 170,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "新店區"
+    },
+    {
+     "id": 13,
+     "name": "命運",
+     "x": 0,
+     "y": 3,
+     "type": "fate",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "🔮",
+     "sub": "隨機發生牌效果",
+     "nameTW": "命運"
+    },
+    {
+     "id": 14,
+     "name": "休",
+     "x": 2,
+     "y": 3,
+     "type": "rest",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "💤",
+     "sub": "停留免收過路費",
+     "nameTW": "休"
+    },
+    {
+     "id": 15,
+     "name": "股市",
+     "x": 3,
+     "y": 3,
+     "type": "stock",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "股市"
+    },
+    {
+     "id": 16,
+     "name": "樂透",
+     "x": 4,
+     "y": 3,
+     "type": "lotto",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "🎟️",
+     "sub": "每號 500 元",
+     "nameTW": "樂透"
+    },
+    {
+     "id": 17,
+     "name": "藍寶石",
+     "x": 0,
+     "y": 2,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "sapphire",
+     "icon": null,
+     "sub": null,
+     "nameTW": "藍寶石"
+    },
+    {
+     "id": 18,
+     "name": "加拿大",
+     "x": 2,
+     "y": 2,
+     "type": "land",
+     "region": "america",
+     "price": 1450,
+     "toll": 145,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "苓雅區"
+    },
+    {
+     "id": 19,
+     "name": "法國",
+     "x": 5,
+     "y": 2,
+     "type": "land",
+     "region": "europe",
+     "price": 1600,
+     "toll": 160,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "北屯區"
+    },
+    {
+     "id": 20,
+     "name": "德國",
+     "x": 6,
+     "y": 2,
+     "type": "land",
+     "region": "europe",
+     "price": 1750,
+     "toll": 175,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "西屯區"
+    },
+    {
+     "id": 21,
+     "name": "中國",
+     "x": 0,
+     "y": 1,
+     "type": "land",
+     "region": "asia",
+     "price": 1650,
+     "toll": 165,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "白河區"
+    },
+    {
+     "id": 22,
+     "name": "巴西",
+     "x": 2,
+     "y": 1,
+     "type": "land",
+     "region": "america",
+     "price": 1300,
+     "toll": 130,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "旗津區"
+    },
+    {
+     "id": 23,
+     "name": "義大利",
+     "x": 6,
+     "y": 1,
+     "type": "land",
+     "region": "europe",
+     "price": 1500,
+     "toll": 150,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "沙鹿區"
+    },
+    {
+     "id": 24,
+     "name": "日本",
+     "x": 1,
+     "y": 0,
+     "type": "land",
+     "region": "asia",
+     "price": 1900,
+     "toll": 190,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "安平區"
+    },
+    {
+     "id": 25,
+     "name": "起點",
+     "x": 2,
+     "y": 0,
+     "type": "start",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "起點"
+    },
+    {
+     "id": 26,
+     "name": "印度",
+     "x": 3,
+     "y": 0,
+     "type": "land",
+     "region": "asia",
+     "price": 1400,
+     "toll": 140,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "永康區"
+    },
+    {
+     "id": 27,
+     "name": "泰國",
+     "x": 4,
+     "y": 0,
+     "type": "land",
+     "region": "asia",
+     "price": 1950,
+     "toll": 195,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "玉井區"
+    },
+    {
+     "id": 28,
+     "name": "英國",
+     "x": 5,
+     "y": 0,
+     "type": "land",
+     "region": "europe",
+     "price": 1850,
+     "toll": 185,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "清水區"
+    },
+    {
+     "id": 29,
+     "name": "黃寶石",
+     "x": 6,
+     "y": 0,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "topaz",
+     "icon": null,
+     "sub": null,
+     "nameTW": "黃寶石"
+    }
+   ],
+   "adj": [
+    [
+     1,
+     2,
+     7
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     10,
+     18,
+     15
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     15,
+     11,
+     19
+    ],
+    [
+     13,
+     21
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     20,
+     16
+    ],
+    [
+     23,
+     19
+    ],
+    [
+     17,
+     24
+    ],
+    [
+     18,
+     25
+    ],
+    [
+     29,
+     20
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     24,
+     26,
+     22
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     27,
+     29
+    ],
+    [
+     28,
+     23
+    ]
+   ]
+  },
+  "butterfly": {
+   "id": "butterfly",
+   "name": "蝴蝶",
+   "desc": "33 格：上半是左右兩個大翅膀（共用中間一條直線），下半是一個環；只有一個起點，股市、休、樂透、命運各兩個",
+   "bounds": {
+    "x0": 0,
+    "x1": 6,
+    "y0": 0,
+    "y1": 9
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "name": "起點",
+     "x": 3,
+     "y": 6,
+     "type": "start",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "起點"
+    },
+    {
+     "id": 1,
+     "name": "紅寶石",
+     "x": 0,
+     "y": 9,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "ruby",
+     "icon": null,
+     "sub": null,
+     "nameTW": "紅寶石"
+    },
+    {
+     "id": 2,
+     "name": "南非",
+     "x": 1,
+     "y": 9,
+     "type": "land",
+     "region": "africa",
+     "price": 1250,
+     "toll": 125,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "士林區"
+    },
+    {
+     "id": 3,
+     "name": "奈及利亞",
+     "x": 2,
+     "y": 9,
+     "type": "land",
+     "region": "africa",
+     "price": 1400,
+     "toll": 140,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "大安區"
+    },
+    {
+     "id": 4,
+     "name": "澳洲",
+     "x": 4,
+     "y": 9,
+     "type": "land",
+     "region": "oceania",
+     "price": 1800,
+     "toll": 180,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "板橋區"
+    },
+    {
+     "id": 5,
+     "name": "紐西蘭",
+     "x": 5,
+     "y": 9,
+     "type": "land",
+     "region": "oceania",
+     "price": 1550,
+     "toll": 155,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "淡水區"
+    },
+    {
+     "id": 6,
+     "name": "綠寶石",
+     "x": 6,
+     "y": 9,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "emerald",
+     "icon": null,
+     "sub": null,
+     "nameTW": "綠寶石"
+    },
+    {
+     "id": 7,
+     "name": "埃及",
+     "x": 0,
+     "y": 8,
+     "type": "land",
+     "region": "africa",
+     "price": 1800,
+     "toll": 180,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "萬華區"
+    },
+    {
+     "id": 8,
+     "name": "股市",
+     "x": 3,
+     "y": 8,
+     "type": "stock",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "股市"
+    },
+    {
+     "id": 9,
+     "name": "帛琉",
+     "x": 6,
+     "y": 8,
+     "type": "land",
+     "region": "oceania",
+     "price": 1700,
+     "toll": 170,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "土城區"
+    },
+    {
+     "id": 10,
+     "name": "肯亞",
+     "x": 0,
+     "y": 7,
+     "type": "land",
+     "region": "africa",
+     "price": 1450,
+     "toll": 145,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "信義區"
+    },
+    {
+     "id": 11,
+     "name": "休",
+     "x": 3,
+     "y": 7,
+     "type": "rest",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "💤",
+     "sub": "停留免收過路費",
+     "nameTW": "休"
+    },
+    {
+     "id": 12,
+     "name": "斐濟",
+     "x": 6,
+     "y": 7,
+     "type": "land",
+     "region": "oceania",
+     "price": 1550,
+     "toll": 155,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "新店區"
+    },
+    {
+     "id": 13,
+     "name": "樂透",
+     "x": 0,
+     "y": 6,
+     "type": "lotto",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "🎟️",
+     "sub": "每號 500 元",
+     "nameTW": "樂透"
+    },
+    {
+     "id": 14,
+     "name": "美國",
+     "x": 1,
+     "y": 6,
+     "type": "land",
+     "region": "america",
+     "price": 2000,
+     "toll": 200,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "左營區"
+    },
+    {
+     "id": 15,
+     "name": "墨西哥",
+     "x": 2,
+     "y": 6,
+     "type": "land",
+     "region": "america",
+     "price": 1350,
+     "toll": 135,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "鼓山區"
+    },
+    {
+     "id": 16,
+     "name": "巴西",
+     "x": 4,
+     "y": 6,
+     "type": "land",
+     "region": "america",
+     "price": 1300,
+     "toll": 130,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "苓雅區"
+    },
+    {
+     "id": 17,
+     "name": "加拿大",
+     "x": 5,
+     "y": 6,
+     "type": "land",
+     "region": "america",
+     "price": 1450,
+     "toll": 145,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "旗津區"
+    },
+    {
+     "id": 18,
+     "name": "命運",
+     "x": 6,
+     "y": 6,
+     "type": "fate",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "🔮",
+     "sub": "隨機發生牌效果",
+     "nameTW": "命運"
+    },
+    {
+     "id": 19,
+     "name": "休",
+     "x": 3,
+     "y": 5,
+     "type": "rest",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "💤",
+     "sub": "停留免收過路費",
+     "nameTW": "休"
+    },
+    {
+     "id": 20,
+     "name": "泰國",
+     "x": 2,
+     "y": 4,
+     "type": "land",
+     "region": "asia",
+     "price": 1950,
+     "toll": 195,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "白河區"
+    },
+    {
+     "id": 21,
+     "name": "法國",
+     "x": 4,
+     "y": 4,
+     "type": "land",
+     "region": "europe",
+     "price": 1600,
+     "toll": 160,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "北屯區"
+    },
+    {
+     "id": 22,
+     "name": "印度",
+     "x": 1,
+     "y": 3,
+     "type": "land",
+     "region": "asia",
+     "price": 1400,
+     "toll": 140,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "安平區"
+    },
+    {
+     "id": 23,
+     "name": "德國",
+     "x": 5,
+     "y": 3,
+     "type": "land",
+     "region": "europe",
+     "price": 1750,
+     "toll": 175,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "西屯區"
+    },
+    {
+     "id": 24,
+     "name": "藍寶石",
+     "x": 1,
+     "y": 2,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "sapphire",
+     "icon": null,
+     "sub": null,
+     "nameTW": "藍寶石"
+    },
+    {
+     "id": 25,
+     "name": "黃寶石",
+     "x": 5,
+     "y": 2,
+     "type": "gem",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": "topaz",
+     "icon": null,
+     "sub": null,
+     "nameTW": "黃寶石"
+    },
+    {
+     "id": 26,
+     "name": "中國",
+     "x": 1,
+     "y": 1,
+     "type": "land",
+     "region": "asia",
+     "price": 1650,
+     "toll": 165,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "永康區"
+    },
+    {
+     "id": 27,
+     "name": "命運",
+     "x": 2,
+     "y": 1,
+     "type": "fate",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "🔮",
+     "sub": "隨機發生牌效果",
+     "nameTW": "命運"
+    },
+    {
+     "id": 28,
+     "name": "樂透",
+     "x": 4,
+     "y": 1,
+     "type": "lotto",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": "🎟️",
+     "sub": "每號 500 元",
+     "nameTW": "樂透"
+    },
+    {
+     "id": 29,
+     "name": "義大利",
+     "x": 5,
+     "y": 1,
+     "type": "land",
+     "region": "europe",
+     "price": 1500,
+     "toll": 150,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "沙鹿區"
+    },
+    {
+     "id": 30,
+     "name": "日本",
+     "x": 2,
+     "y": 0,
+     "type": "land",
+     "region": "asia",
+     "price": 1900,
+     "toll": 190,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "玉井區"
+    },
+    {
+     "id": 31,
+     "name": "股市",
+     "x": 3,
+     "y": 0,
+     "type": "stock",
+     "region": null,
+     "price": 0,
+     "toll": 0,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "股市"
+    },
+    {
+     "id": 32,
+     "name": "英國",
+     "x": 4,
+     "y": 0,
+     "type": "land",
+     "region": "europe",
+     "price": 1850,
+     "toll": 185,
+     "gem": null,
+     "icon": null,
+     "sub": null,
+     "nameTW": "清水區"
+    }
+   ],
+   "adj": [
+    [
+     16,
+     15,
+     11,
+     19
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     3,
+     4,
+     11
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     13,
+     7
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     14,
+     10
+    ],
+    [
+     15,
+     13
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     17,
+     0
+    ],
+    [
+     18,
+     16
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     0,
+     20,
+     21
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     23,
+     19
+    ],
+    [
+     20,
+     24
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     22,
+     26
+    ],
+    [
+     29,
+     23
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     26,
+     30
+    ],
+    [
+     32,
+     29
+    ],
+    [
+     28,
+     25
+    ],
+    [
+     27,
+     31
+    ],
+    [
+     30,
+     32
+    ],
+    [
+     31,
+     28
+    ]
+   ]
+  }
+ }
+}
