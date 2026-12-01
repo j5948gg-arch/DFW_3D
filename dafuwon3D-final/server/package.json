@@ -1,0 +1,9 @@
+{
+  "name": "dafuwon-3d-server",
+  "version": "1.0.0",
+  "description": "世界大富翁 Unity 3D 版的連線伺服器（WebSocket）",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: {{{ BACKGROUND_COLOR }}}; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; }
+    #unity-container { position: fixed; inset: 0; }
+    #unity-canvas { width: 100%; height: 100%; display: block; background: {{{ BACKGROUND_COLOR }}}; }
+    #loading { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; color: #fff; }
+    #loading h1 { font-size: 28px; margin: 0 0 18px; }
+    #bar-back { width: min(420px, 70vw); height: 14px; margin: 0 auto; background: rgba(255,255,255,.18); border-radius: 7px; overflow: hidden; }
+    #bar { width: 0%; height: 100%; background: #f6a21e; transition: width .2s; }
+    #msg { margin-top: 14px; font-size: 15px; opacity: .85; }
+    #fail { display: none; position: absolute; left: 0; right: 0; top: 40%; text-align: center; color: #ffb4b4; font-size: 18px; padding: 0 24px; }
+  </style>
+</head>
+<body>
+  <div id="unity-container">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">
+      <h1>世界大富翁</h1>
+      <div id="bar-back"><div id="bar"></div></div>
+      <div id="msg">載入中…（第一次需要下載約 20～40MB，請稍候）</div>
+    </div>
+    <div id="fail"></div>
+  </div>
+  <script>
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+    var config = {
+      dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+      frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#if MEMORY_FILENAME
+      memoryUrl: buildUrl + "/{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+    };
+
+    var canvas = document.querySelector("#unity-canvas");
+    var bar = document.querySelector("#bar");
+    var loading = document.querySelector("#loading");
+    var fail = document.querySelector("#fail");
+    canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });   // 右鍵拖曳轉視角時不要跳出瀏覽器選單
+
+    // 畫面尺寸跟著視窗（高解析螢幕上限 2 倍，避免太吃效能）
+    config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (progress) {
+        bar.style.width = (progress * 100) + "%";
+      }).then(function () {
+        loading.style.display = "none";
+      }).catch(function (message) {
+        loading.style.display = "none";
+        fail.style.display = "block";
+        fail.textContent = "載入失敗：" + message;
+      });
+    };
+    script.onerror = function () {
+      loading.style.display = "none";
+      fail.style.display = "block";
+      fail.textContent = "找不到遊戲檔案（Build 資料夾）。請確認已把 Unity 的輸出放進 server/public/。";
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
