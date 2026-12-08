@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Concurrent;
 using System.IO;
+#if !(UNITY_WEBGL && !UNITY_EDITOR)
 using System.Net.WebSockets;
+#endif
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -9,8 +11,8 @@ using UnityEngine;
 
 namespace Dafuwon
 {
-    // 用 .NET 內建的 ClientWebSocket 連到 server.js（PC／Mac／Android／iOS 可用；WebGL 不支援）。
-    // 背景執行緒收到的訊息先放進佇列，在 Update() 裡（主執行緒）才通知外部，避免在別的執行緒碰 Unity 物件。
+    // 連到 server.js 的 WebSocket。桌面／手機用 .NET 的 ClientWebSocket；WebGL 用瀏覽器的 WebSocket（WebBridge.jslib）。
+    // 收到的訊息先放進佇列，在 Update() 裡（主執行緒）才通知外部，避免在別的執行緒碰 Unity 物件。
     public class NetClient : MonoBehaviour
     {
         public event Action<string> OnMessage;
@@ -18,13 +20,46 @@ namespace Dafuwon
         public event Action<string> OnClose;   // 參數：原因（可能為空）
 
         readonly ConcurrentQueue<string> inbox = new ConcurrentQueue<string>();
-        readonly SemaphoreSlim sendLock = new SemaphoreSlim(1, 1);
-        ClientWebSocket ws;
-        CancellationTokenSource cts;
 
         const string EV_OPEN = "\u0001open";
         const string EV_CLOSE = "\u0001close";
         const string EV_ERR = "\u0001err:";
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // ===== WebGL：用瀏覽器自己的 WebSocket（透過 WebBridge.jslib），沒有執行緒 =====
+        bool active;
+        public bool Connected { get { return active && WebBridge.WsOpen() == 1; } }
+
+        public void Connect(string url)
+        {
+            Disconnect();
+            active = true;
+            WebBridge.WsConnect(url);
+        }
+
+        public void Disconnect()
+        {
+            if (active) { active = false; WebBridge.WsClose(); }
+        }
+
+        public void Send(string json)
+        {
+            if (!active) return;
+            WebBridge.WsSend(json);
+        }
+
+        void PollWeb()
+        {
+            if (!active) return;
+            int guard = 0;
+            string m;
+            while (guard++ < 64 && (m = WebBridge.WsPoll()) != null) inbox.Enqueue(m);
+        }
+#else
+        // ===== 桌面／手機：.NET 的 ClientWebSocket，背景執行緒收訊息 =====
+        readonly SemaphoreSlim sendLock = new SemaphoreSlim(1, 1);
+        ClientWebSocket ws;
+        CancellationTokenSource cts;
 
         public bool Connected { get { return ws != null && ws.State == WebSocketState.Open; } }
 
@@ -92,9 +127,13 @@ namespace Dafuwon
                 sendLock.Release();
             }
         }
+#endif
 
         void Update()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            PollWeb();
+#endif
             string m;
             int guard = 0;
             while (guard++ < 64 && inbox.TryDequeue(out m))

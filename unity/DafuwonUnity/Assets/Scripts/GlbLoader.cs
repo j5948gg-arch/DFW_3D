@@ -32,10 +32,12 @@ namespace Dafuwon
         static int binOff;
         static JObject js;
 
-        public static GlbModel Load(string path)
+        public static GlbModel Load(string path) { return Load(File.ReadAllBytes(path), path); }
+
+        public static GlbModel Load(byte[] bytes, string label)
         {
-            data = File.ReadAllBytes(path);
-            if (data.Length < 20 || BitConverter.ToUInt32(data, 0) != 0x46546C67u) throw new Exception("不是 GLB 檔：" + path);
+            data = bytes;
+            if (data == null || data.Length < 20 || BitConverter.ToUInt32(data, 0) != 0x46546C67u) throw new Exception("不是 GLB 檔：" + label);
 
             int off = 12;
             js = null; binOff = -1;

@@ -1,92 +1,82 @@
-# 世界大富翁 3D（Unity 客戶端 + 連線伺服器）
+# 世界大富翁 3D（連線版）
+
+最多 4 人連線的大富翁，可補 AI，一個人也能玩。伺服器架在 Render，玩家用瀏覽器打開網址就能玩。
 
 ```
-dafuwon3D/
-├─ server/                 ← 連線伺服器（Node.js + ws），部署到 Render 的就是這個資料夾
-│   ├─ server.js engine.js ai.js map.js   遊戲規則、AI、地圖（與 2D v28 版同一套）
-│   ├─ img/                2D 棋子圖（Unity 沒放 3D 角色時的備用頭像）
-│   └─ package.json
-├─ unity/DafuwonUnity/     ← Unity 客戶端的程式（Assets/Scripts、Assets/Resources/mapdata.json）
-├─ render.yaml             ← Render 的自動設定（可選）
+├─ server/                 連線伺服器（Node.js）＋ 網頁版放置處
+│   ├─ server.js engine.js ai.js map.js     遊戲規則、AI、地圖
+│   ├─ web2d/              2D 網頁版（備用，部署後立刻能玩）
+│   ├─ public/             ← Unity 3D 網頁版（WebGL）的打包結果放這裡
+│   └─ img/                棋子圖
+├─ unity/DafuwonUnity/     Unity 專案（3D 客戶端）
+├─ render.yaml             Render 設定（可選）
 └─ README.md
 ```
 
-Unity 客戶端（v10）和伺服器（v28）透過 WebSocket 溝通。伺服器只負責規則與狀態，**不提供網頁**；玩家要用 Unity 做出來的遊戲程式連線。
+## 打開 Render 網址會看到什麼
+| `server/public/` 的狀態 | 網址 `/` 顯示 |
+|---|---|
+| 還沒放入 3D 網頁版（剛上傳時） | **2D 網頁版**，立刻可玩 |
+| 放入 Unity 打包的 3D 網頁版 | **3D 網頁版** |
+
+`/2d` 永遠是 2D 版。2D 與 3D 連同一個伺服器，**可以在同一個房間一起玩**。
+
+> 3D 版是 Unity 做的，**必須在有 Unity 的電腦上打包一次**才會產生網頁檔（見第三步），這一步沒辦法靠 GitHub 或 Render 自動完成。
 
 ---
 
-## 一、上傳到 GitHub
+## 一、把這份檔案放上 GitHub（取代舊內容）
+你的 repo 裡如果有舊的 `server/`、`unity/`，以及 `dafuwon3D-final/` 這種多包一層的資料夾，**要先刪掉再放新的**（網頁拖曳上傳不會自動刪舊檔，舊檔會留著造成混亂）。
 
-1. 到 <https://github.com/new> 建立一個新的 repository（例如叫 `dafuwon3D`，Public 或 Private 都可以，**不要**勾選 Add a README）。
-2. 解壓縮 `dafuwon3D.zip`，把**裡面的所有東西**（`server`、`unity`、`render.yaml`、`README.md`、`.gitignore`）放上去，二選一：
-   - **網頁拖曳**：在新 repo 頁面點 *uploading an existing file*，把這些檔案與資料夾拖進去，按 *Commit changes*。（網頁一次最多 100 個檔案，若提示超過，分兩批上傳，或改用下面的指令。）
-   - **指令**（電腦要裝 git）：
-     ```bash
-     cd dafuwon3D
-     git init
-     git add .
-     git commit -m "dafuwon 3D"
-     git branch -M main
-     git remote add origin https://github.com/你的帳號/dafuwon3D.git
-     git push -u origin main
-     ```
-3. 確認 GitHub 上看得到 `server/server.js`、`server/package.json`、`render.yaml`。
-
-## 二、部署到 Render
-
-### 方法 A：手動建立（最直覺）
-1. 登入 <https://render.com>（可用 GitHub 帳號登入），按 **New → Web Service**。
-2. 選 **Build and deploy from a Git repository**，授權並選擇剛剛的 `dafuwon3D` repo。
-3. 填設定：
-
-   | 欄位 | 填這個 |
-   |---|---|
-   | Name | 隨便取，例如 `dafuwon-3d`（網址會是 `https://dafuwon-3d.onrender.com`；名字被用掉會自動加字尾，以畫面顯示的為準） |
-   | Region | Singapore（離台灣最近） |
-   | Branch | `main` |
-   | **Root Directory** | `server` |
-   | Runtime | Node |
-   | Build Command | `npm install` |
-   | Start Command | `npm start` |
-   | Instance Type | Free（先試用）或 Starter |
-
-4. 按 **Create Web Service**，等 Logs 出現 `世界大富翁 3D 連線伺服器：port ...` 與 *Your service is live* 就成功了。
-5. 用瀏覽器打開 `https://你的網址.onrender.com/healthz`，看到 `{"ok":true,...}` 代表伺服器正常。
-
-### 方法 B：Blueprint（用 render.yaml 自動設定）
-Render 後台 **New → Blueprint**，選這個 repo，它會讀取 `render.yaml` 自動建立同樣的服務。
-
-## 三、Unity 怎麼連線
-遊戲連線畫面的「伺服器」欄位填：
-
-```
-wss://你的網址.onrender.com
-```
-
-注意是 **`wss://`**（有 s）、**不要**加埠號 `:3000`、結尾不用斜線。把這個網址和房間號碼給朋友，大家都用 Unity 版連同一個網址就能一起玩。
-
-## 四、免費方案要知道的事
-- **休眠**：Free 服務 15 分鐘沒有任何連線就會休眠，下次連線要等約 30～60 秒喚醒。第一次連線若逾時，先用瀏覽器打開 `/healthz` 等它醒來，再重新連線。遊戲進行中因為有心跳（每 25 秒），不會休眠。
-- **房間存在記憶體裡**：服務重啟（休眠後喚醒、重新部署、Render 維護）後，所有房間與進行中的遊戲都會消失。`autoDeploy` 開著時，每次 push 到 GitHub 都會重啟，朋友在玩的時候先不要 push。
-- 想要不休眠、不被打斷：Instance Type 改成 Starter（付費）。
-- 不需要資料庫、不需要設定環境變數；Render 會自動提供 `PORT`，程式已經支援。
-
-## 五、改了地圖要同步 Unity
-改 `server/map.js`（新增地圖、改格子或地名）之後，到 `unity/DafuwonUnity` 執行一次：
-
+最乾淨的做法（電腦要裝 git）：
 ```bash
-node Tools/exportmap.js ../../server/map.js Assets/Resources/mapdata.json
+git clone https://github.com/你的帳號/你的repo.git
+cd 你的repo
+git rm -r .                      # 清掉舊內容
+# 把這份 zip 解壓縮後「裡面的所有東西」複製進來（README.md、server、unity、render.yaml、.gitignore）
+git add .
+git commit -m "dafuwon 3D: server + web client"
+git push
 ```
+不想用指令：GitHub 網頁進入舊資料夾 → 右上 `⋯` → **Delete directory**，刪完再拖曳上傳新檔。
+（建議用 GitHub Desktop 或指令；網頁上傳單檔上限 25MB，之後的 3D 網頁版檔案可能超過。）
 
-再把新的 `mapdata.json` 放回 Unity 專案、重新 build。目前包含的 `mapdata.json` 已與 `server/map.js` 一致（已驗證）。
+## 二、Render
+- **已經有 Render 服務**：不用重建。Settings 確認 **Root Directory = `server`**，之後每次 push 會自動重新部署。
+- **還沒有**：New → Web Service → 選這個 repo → Root Directory：`server`；Runtime：Node；Build：`npm install`；Start：`npm start`；Instance Type：Free。或 New → Blueprint 讀 `render.yaml`。
 
-## 六、本機測試（可選）
-```bash
-cd server
-npm install
-npm start          # 預設 http://localhost:3000
-```
-Unity 伺服器欄位填 `ws://localhost:3000`。
+部署完成後：
+- `https://你的網址.onrender.com/healthz` 顯示 `{"ok":true,...}` → 伺服器正常。
+- `https://你的網址.onrender.com/` → 2D 網頁版（或打包後的 3D 版），可直接玩。
 
-## Unity 專案怎麼用
-詳見 `unity/DafuwonUnity/README.md`（把 Scripts 與 Resources 放進你的 Unity 專案、3D 角色模型放 `Assets/StreamingAssets/3D/`）。
+## 三、做出 3D 網頁版（一鍵打包）
+1. 用 **Unity Hub** 安裝 Unity **2021.3 LTS 以上**，並勾選 **WebGL Build Support** 模組。
+2. Unity Hub → **Add → Add project from disk** → 選 `unity/DafuwonUnity`（第一次開會下載套件，要幾分鐘）。
+   已經有自己的 Unity 專案的話，把 `unity/DafuwonUnity/Assets/` 裡的內容（含 `Editor/`、`Plugins/`、`WebGLTemplates/`、`Resources/`、`Scripts/`、`link.xml`）複製進去覆蓋。
+3. （可選）3D 角色模型放 `Assets/StreamingAssets/3D/<資料夾>/`，只留跑步的 `.glb` 和 `.png`。**沒放也能玩**，棋子會用 2D 圖。模型授權請自行確認。
+4. Unity 選單 **大富翁 → 打包網頁版（WebGL）→ server/public**，按「開始」。第一次要 5～15 分鐘。
+   它會自動建立場景、套用 WebGL 設定（Gzip 壓縮、模板、精簡程式碼），並把結果放進 `server/public/`。
+5. （可選）本機試玩：
+   ```bash
+   cd server
+   npm install
+   npm start        # 開 http://localhost:3000
+   ```
+6. `git add .`、`git commit`、`git push` → Render 自動重新部署 → 網址 `/` 變成 3D 版。
+
+> 如果選單沒出現：Unity 的 Console 有紅色編譯錯誤，把訊息貼給我。
+
+## 四、玩家怎麼玩
+1. 打開 Render 網址。
+2. 輸入玩家 ID，按**連線**（網頁版自動連到同一個網址，不用填伺服器）。
+3. **建立房間**得到 4 位數房號 → 朋友輸入房號加入 → 房主補 AI → 開始。
+
+## 免費方案要知道的事
+- 閒置 15 分鐘會休眠，再醒來約 1 分鐘（有人在玩就不會休眠）。第一次打開網址可能要等；遊戲內建「伺服器喚醒中」提示。
+- 房間存在記憶體裡，服務重啟（休眠喚醒、重新部署）後所有房間與進行中的遊戲都會消失；push 之前請確認沒人在玩。
+- 每月 750 小時免費時數，一個服務全月不休眠大約剛好用完。
+
+## 其他
+- 桌面版（.exe）與 Steam：見 `unity/DafuwonUnity/README.md`；官方伺服器網址寫在 `Assets/StreamingAssets/server.txt`。
+- 3D 版網頁細節與限制（中文輸入法、手機不支援等）：`unity/DafuwonUnity/README-WEBGL.md`。
+- 請自行加入 `LICENSE`。**3D 角色、頭像等素材要有再散布權利才可以放上公開 repo。**

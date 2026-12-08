@@ -44,8 +44,10 @@ node Tools/exportmap.js ../../server/map.js Assets/Resources/mapdata.json
 
 ## 6. 注意
 本專案在沒有 Unity 編輯器的環境撰寫，**尚未實際編譯**。如有編譯錯誤，把 Console 的錯誤訊息貼給我即可。
-文字用 Windows／macOS 內建中文字型；表情符號畫不出來，程式會自動濾掉。
-`ClientWebSocket` 不支援 WebGL。
+文字優先使用內附的 `Resources/Fonts/CJK.otf`（思源黑體繁中精簡版，SIL OFL）；沒有時才用 Windows／macOS 內建中文字型。表情符號畫不出來，程式會自動濾掉。
+桌面版用 .NET 的 `ClientWebSocket`；WebGL 版改用瀏覽器的 WebSocket，見 `README-WEBGL.md`。
+
+官方伺服器位址寫在 `Assets/StreamingAssets/server.txt`（第一行），打包前請改成你自己的 Render 網址。
 
 
 ## 7. 3D 角色與跑步動畫（v4）

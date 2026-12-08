@@ -1,15 +1,20 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace Dafuwon
 {
     // 掛在場景裡「一個空的 GameObject」上即可。它會自動建立 NetClient、BoardView、GameUI。
     public class GameController : MonoBehaviour
     {
-        public string serverUrl = "ws://localhost:3000";   // 可在 Inspector 或遊戲內改
+        public string serverUrl = "ws://localhost:3000";   // 實際值在 Awake 由 ServerConfig（StreamingAssets/server.txt）決定
+        [NonSerialized] public string officialUrl = "";
+        [NonSerialized] public string ConnStatus = "";      // 連線畫面顯示的狀態，例如「伺服器喚醒中…」
+        Coroutine wakeCo;
 
         // 和 engine.js 一致的常數
         public const int LottoN = 49, LottoMax = 10, LottoPrice = 500, LottoEvery = 10;
@@ -72,8 +77,18 @@ namespace Dafuwon
             {
                 Token = Guid.NewGuid().ToString("N").Substring(0, 20);
                 PlayerPrefs.SetString("wm_token", Token);
+                PlayerPrefs.Save();
             }
-            serverUrl = PlayerPrefs.GetString("wm_server", serverUrl);
+            // 預設連官方伺服器；只有玩家自己改過網址（自架伺服器）才會記住自訂的
+            officialUrl = ServerConfig.Official();
+            serverUrl = officialUrl;
+            if (PlayerPrefs.GetInt("wm_server_custom", 0) == 1) serverUrl = PlayerPrefs.GetString("wm_server", serverUrl);
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // 網頁版：遊戲和伺服器在同一個網址，直接用目前網頁的網址連線（https → wss）
+            string origin = WebBridge.WebOrigin();
+            if (!string.IsNullOrEmpty(origin) && origin.StartsWith("http"))
+                serverUrl = origin.Replace("https://", "wss://").Replace("http://", "ws://");
+#endif
             PlayerName = PlayerPrefs.GetString("wm_name", "");
 
             net = gameObject.AddComponent<NetClient>();
@@ -88,11 +103,16 @@ namespace Dafuwon
             OnMoneyFx += board.MoneyFx;
             board.ShowDemo();   // 還沒進遊戲時，背景是一個慢慢旋轉的示範棋盤
 
-            net.OnOpen += () => { Connected = true; StateVer++; Tx(new JObject { ["t"] = "hello" }); };
+            net.OnOpen += () => { Connected = true; ConnStatus = ""; StateVer++; Tx(new JObject { ["t"] = "hello" }); };
             net.OnClose += reason =>
             {
+                bool wasOpen = Connected;
                 Connected = false; StateVer++;
-                if (wantConnected) { reconnectAt = Time.time + 1.5f; if (!string.IsNullOrEmpty(reason)) Toast("連線中斷：" + reason); }
+                if (wantConnected)
+                {
+                    reconnectAt = Time.time + 1.5f;
+                    if (wasOpen && !string.IsNullOrEmpty(reason)) Toast("連線中斷，重新連線中…");   // 只在「原本連著、後來斷掉」時提示，喚醒伺服器期間不洗版
+                }
             };
             net.OnMessage += HandleMessage;
         }
@@ -105,17 +125,56 @@ namespace Dafuwon
         // ---------- 連線 ----------
         public void Connect(string url, string name)
         {
-            serverUrl = url.Trim();
+            serverUrl = ServerConfig.Normalize(url);
             PlayerName = name.Trim();
-            PlayerPrefs.SetString("wm_server", serverUrl);
+            bool custom = serverUrl != ServerConfig.Normalize(officialUrl);
+            PlayerPrefs.SetInt("wm_server_custom", custom ? 1 : 0);
+            if (custom) PlayerPrefs.SetString("wm_server", serverUrl);
             PlayerPrefs.SetString("wm_name", PlayerName);
+            PlayerPrefs.Save();
             wantConnected = true;
             DoConnect();
         }
 
         void DoConnect()
         {
-            board.HttpBase = serverUrl.Replace("wss://", "https://").Replace("ws://", "http://").TrimEnd('/');
+            board.HttpBase = ServerConfig.HttpOf(serverUrl);
+            if (wakeCo != null) StopCoroutine(wakeCo);
+            wakeCo = StartCoroutine(WakeThenConnect());
+        }
+
+        void SetStatus(string s) { if (ConnStatus != s) { ConnStatus = s; StateVer++; } }
+
+        // 免費主機閒置會休眠，第一個連線要等約 1 分鐘才醒。先用 /healthz 叫醒它、確定醒了再開 WebSocket，
+        // 這段時間在連線畫面顯示狀態，玩家就不會以為遊戲壞了。
+        IEnumerator WakeThenConnect()
+        {
+            string http = ServerConfig.HttpOf(serverUrl);
+            float t0 = Time.realtimeSinceStartup;
+            SetStatus("正在連線到伺服器…");
+            while (wantConnected)
+            {
+                bool ok = false;
+                using (var req = UnityWebRequest.Get(http + "/healthz"))
+                {
+                    req.timeout = 25;
+                    yield return req.SendWebRequest();
+                    ok = req.result == UnityWebRequest.Result.Success && req.downloadHandler.text.Contains("\"ok\":true");
+                }
+                if (ok) break;
+                float waited = Time.realtimeSinceStartup - t0;
+                if (waited > 150f)
+                {
+                    SetStatus("連不上伺服器。請檢查網路，或稍後再試。");
+                    wantConnected = false;
+                    wakeCo = null;
+                    yield break;
+                }
+                SetStatus(waited < 5f ? "正在連線到伺服器…" : "伺服器喚醒中，請稍候（最久約 1 分鐘）… 已等待 " + Mathf.FloorToInt(waited) + " 秒");
+                yield return new WaitForSecondsRealtime(2f);
+            }
+            wakeCo = null;
+            if (!wantConnected) { SetStatus(""); yield break; }
             try { net.Connect(serverUrl); }
             catch (Exception e) { Toast("連線失敗：" + e.Message); }
         }
@@ -123,6 +182,8 @@ namespace Dafuwon
         public void Disconnect()
         {
             wantConnected = false;
+            if (wakeCo != null) { StopCoroutine(wakeCo); wakeCo = null; }
+            SetStatus("");
             net.Disconnect();
             Connected = false;
             Room = null;

@@ -56,11 +56,12 @@ namespace Dafuwon
         public static string TileName(TileDef t, bool tw) { return tw && !string.IsNullOrEmpty(t.nameTW) ? t.nameTW : t.name; }
 
         static Font cjk;
-        // 取得能顯示繁體中文的字型（用作業系統內建字型）
+        // 取得能顯示繁體中文的字型：優先用 Resources/Fonts/CJK.otf，沒有才找作業系統內建字型
         public static Font CjkFont
         {
             get
             {
+                if (cjk == null) cjk = Resources.Load<Font>("Fonts/CJK");   // 自帶的繁中字型（網頁版沒有系統字型，一定要有這個）
                 if (cjk == null)
                     cjk = Font.CreateDynamicFontFromOSFont(
                         new[] { "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Heiti TC", "Microsoft YaHei", "Arial" }, 32);

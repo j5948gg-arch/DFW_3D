@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Collections;
 using System.IO;
+using UnityEngine.Networking;
 using UnityEngine;
 
 namespace Dafuwon
@@ -46,22 +48,79 @@ namespace Dafuwon
         public static string GlbPath(int k) { return Path.Combine(Path.Combine(Root, All[k].folder), All[k].glb); }
         public static string PngPath(int k) { return Path.Combine(Path.Combine(Root, All[k].folder), All[k].png); }
 
+        // 有東西載入完成就加一，BoardView／GameUI 看到變了就重新套用（WebGL 的檔案是非同步下載的）
+        public static int Version;
+        public static MonoBehaviour Host;   // 用來跑下載的 coroutine（BoardView 啟動時設定）
+
         static readonly Dictionary<int, bool> hasGlb = new Dictionary<int, bool>();
+        static readonly Dictionary<int, byte[]> glbBytes = new Dictionary<int, byte[]>();
+        static readonly HashSet<int> glbAsked = new HashSet<int>(), pngAsked = new HashSet<int>();
+        static readonly Dictionary<int, Texture2D> portraits = new Dictionary<int, Texture2D>();
+
+        // 這位角色有沒有 3D 模型可用。WebGL：第一次問會開始下載（約 3～4MB），下載完成前回答「沒有」，完成後 Version 會加一。
         public static bool HasModel(int k)
         {
             if (k < 0 || k >= All.Length) return false;
+            if (WebAsync)
+            {
+                if (glbBytes.ContainsKey(k)) return true;
+                if (!glbAsked.Contains(k) && Host != null) { glbAsked.Add(k); Host.StartCoroutine(FetchGlb(k)); }
+                return false;
+            }
             bool b;
             if (!hasGlb.TryGetValue(k, out b)) { b = File.Exists(GlbPath(k)); hasGlb[k] = b; }
             return b;
         }
 
+        public static byte[] GlbBytes(int k)
+        {
+            byte[] b;
+            if (glbBytes.TryGetValue(k, out b)) return b;
+            if (WebAsync) return null;
+            b = File.ReadAllBytes(GlbPath(k));
+            glbBytes[k] = b;
+            return b;
+        }
+
+        // 瀏覽器沒有檔案系統，StreamingAssets 只能用網址下載
+        static bool WebAsync { get { return Application.platform == RuntimePlatform.WebGLPlayer; } }
+
+        static IEnumerator FetchGlb(int k)
+        {
+            using (var req = UnityWebRequest.Get(GlbPath(k).Replace('\\', '/')))
+            {
+                yield return req.SendWebRequest();
+                if (req.result == UnityWebRequest.Result.Success) { glbBytes[k] = req.downloadHandler.data; Version++; }
+                else Debug.LogWarning("下載 3D 角色失敗（棋子 " + k + "）：" + req.error + "，會改用 2D 圖片。");
+            }
+        }
+
+        static IEnumerator FetchPng(int k)
+        {
+            using (var req = UnityWebRequestTexture.GetTexture(PngPath(k).Replace('\\', '/')))
+            {
+                yield return req.SendWebRequest();
+                if (req.result == UnityWebRequest.Result.Success)
+                {
+                    var t = DownloadHandlerTexture.GetContent(req);
+                    t.filterMode = FilterMode.Bilinear;
+                    portraits[k] = t; Version++;
+                }
+                else portraits[k] = null;
+            }
+        }
+
         // ---------- 頭像：優先用本機的圖，沒有再用伺服器的 ----------
-        static readonly Dictionary<int, Texture2D> portraits = new Dictionary<int, Texture2D>();
         public static Texture2D Portrait(int k)
         {
             if (k < 0 || k >= All.Length) return null;
             Texture2D t;
             if (portraits.TryGetValue(k, out t)) return t;
+            if (WebAsync)
+            {
+                if (!pngAsked.Contains(k) && Host != null) { pngAsked.Add(k); Host.StartCoroutine(FetchPng(k)); }
+                return null;
+            }
             string p = PngPath(k);
             t = null;
             if (File.Exists(p))
@@ -79,6 +138,12 @@ namespace Dafuwon
         {
             get
             {
+                if (WebAsync)   // 頭像是陸續下載完的：只要有一張到了就算有
+                {
+                    bool any = false;
+                    for (int k = 0; k < All.Length; k++) if (Portrait(k) != null) any = true;
+                    return any;
+                }
                 if (anyCache < 0)
                 {
                     anyCache = 0;

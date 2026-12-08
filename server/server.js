@@ -195,6 +195,42 @@ function handle(ws, m) {
   broadcast(r);
 }
 
+
+
+// ---------- 2D 網頁版（備用；和 3D 版共用同一個伺服器、可以一起玩）----------
+const FILES2D = { '/2d': ['web2d/index.html', 'text/html'], '/2d/': ['web2d/index.html', 'text/html'], '/online.js': ['web2d/online.js', 'text/javascript'], '/map.js': ['map.js', 'text/javascript'], '/engine.js': ['engine.js', 'text/javascript'] };
+function send2d(s, name, type) {
+  let body; try { body = rd(name); } catch (e) { s.writeHead(404); return s.end('not found'); }
+  s.writeHead(200, { 'Content-Type': type + ';charset=utf-8', 'Cache-Control': 'no-cache' }); s.end(body);
+}
+
+// ---------- Unity WebGL 靜態檔案 ----------
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const MIME = { '.html': 'text/html;charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.data': 'application/octet-stream', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.css': 'text/css', '.otf': 'font/otf', '.ttf': 'font/ttf', '.txt': 'text/plain;charset=utf-8', '.unityweb': 'application/octet-stream', '.symbols': 'application/octet-stream' };
+function serveStatic(q, s, url) {
+  let rel;
+  try { rel = decodeURIComponent(url); } catch { s.writeHead(400); return s.end('bad request'); }
+  if (rel.endsWith('/')) rel += 'index.html';
+  const file = path.normalize(path.join(PUBLIC_DIR, rel));
+  if (!file.startsWith(PUBLIC_DIR + path.sep)) { s.writeHead(403); return s.end('forbidden'); }   // 擋掉 ../ 跳出資料夾
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) {
+      if (rel === '/index.html') return send2d(s, 'web2d/index.html', 'text/html');   // 還沒放入 Unity 網頁版：先顯示 2D 版
+      s.writeHead(404); return s.end('not found');
+    }
+    // Unity 若用 Gzip／Brotli 壓縮輸出（檔名 .gz／.br），要標示 Content-Encoding，並用原本副檔名決定類型
+    let base = file, enc = null;
+    if (file.endsWith('.br')) { enc = 'br'; base = file.slice(0, -3); } else if (file.endsWith('.gz')) { enc = 'gzip'; base = file.slice(0, -3); }
+    const tag = '"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + '"';
+    const h = { 'Content-Type': MIME[path.extname(base).toLowerCase()] || 'application/octet-stream', ETag: tag, 'Cache-Control': 'no-cache' };
+    if (enc) h['Content-Encoding'] = enc;
+    if (q.headers['if-none-match'] === tag) { s.writeHead(304, h); return s.end(); }
+    h['Content-Length'] = st.size;
+    s.writeHead(200, h);
+    fs.createReadStream(file).on('error', () => s.destroy()).pipe(s);
+  });
+}
+
 const srv = http.createServer((q, s) => {
   const url = q.url.split('?')[0], im = url.match(/^\/img\/p(\d{1,2})\.png$/);
   if (im && +im[1] < PIC_COUNT) {
@@ -204,8 +240,10 @@ const srv = http.createServer((q, s) => {
   }
   // 健康檢查（Render 用來確認服務還活著；也方便在瀏覽器先喚醒休眠中的免費服務）
   if (url === '/healthz') { s.writeHead(200, { 'Content-Type': 'application/json' }); return s.end(JSON.stringify({ ok: true, rooms: Object.keys(rooms).length })); }
-  if (url === '/') { s.writeHead(200, { 'Content-Type': 'text/plain;charset=utf-8' }); return s.end('世界大富翁 3D 連線伺服器運作中。請用 Unity 客戶端連線（wss://這個網址）。'); }
-  s.writeHead(404); s.end('not found');
+  const f2 = FILES2D[url];
+  if (f2) return send2d(s, f2[0], f2[1]);
+  // 其餘：提供 public/ 資料夾裡的 Unity WebGL 網頁版（把 Unity 的 Build 輸出整個放進 public/ 即可）
+  serveStatic(q, s, url);
 });
 const wss = new WebSocketServer({ server: srv });
 wss.on('connection', (ws) => {

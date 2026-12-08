@@ -230,6 +230,7 @@ namespace Dafuwon
             f.contentType = numeric ? InputField.ContentType.IntegerNumber : InputField.ContentType.Standard;
             f.text = value ?? "";
             if (onChange != null) f.onValueChanged.AddListener(v => onChange(v));
+            if (WebBridge.IsWeb && !numeric) rt.gameObject.AddComponent<WebPromptHook>().field = f;
             var le = LE(rt, 0, h, 0, h, -1, 0);
             if (w > 0) { le.minWidth = w; le.preferredWidth = w; le.flexibleWidth = 0; } else le.flexibleWidth = 1;
             return f;
@@ -309,6 +310,25 @@ namespace Dafuwon
                 vh.AddTriangle(i, i + 2, i + 3);
                 i += 4;
             }
+        }
+    }
+
+    // 網頁版：Unity 的輸入框不支援中文輸入法，所以點到文字輸入框時改用瀏覽器內建的輸入視窗
+    public class WebPromptHook : MonoBehaviour, UnityEngine.EventSystems.ISelectHandler
+    {
+        public InputField field;
+        public void OnSelect(UnityEngine.EventSystems.BaseEventData e)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (field == null) return;
+            string r = WebBridge.WebPrompt("請輸入（可使用中文輸入法）", field.text);
+            if (r != null)
+            {
+                if (field.characterLimit > 0 && r.Length > field.characterLimit) r = r.Substring(0, field.characterLimit);
+                field.text = r;
+            }
+            if (UnityEngine.EventSystems.EventSystem.current != null) UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+#endif
         }
     }
 }

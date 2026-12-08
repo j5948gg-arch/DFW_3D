@@ -1,0 +1,5 @@
+<!-- WebGL（IL2CPP）打包時避免 Newtonsoft.Json 需要用反射讀寫的資料類別（Models.cs）被「程式碼精簡」砍掉 -->
+<linker>
+  <assembly fullname="Assembly-CSharp" preserve="all"/>
+  <assembly fullname="Newtonsoft.Json" preserve="all"/>
+</linker>

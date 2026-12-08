@@ -182,11 +182,14 @@ namespace Dafuwon
         }
 
         // ---------- 初始化 ----------
+        int lastPieceVer;
+
         void Update()
         {
             if (gc == null) return;
             if (!ready) Setup();
             if (gc.StateVer != lastStateVer) { lastStateVer = gc.StateVer; ver++; }
+            if (PieceCatalog.Version != lastPieceVer) { lastPieceVer = PieceCatalog.Version; ver++; }   // WebGL：頭像／3D 角色下載完成
             if (gc.board != null && gc.board.PicCount != lastPicCount) { lastPicCount = gc.board.PicCount; ver++; }
             if (confirmKey != "" && Time.time >= confirmUntil) { confirmKey = ""; ver++; }
             typingNow = IsTyping();
@@ -277,22 +280,24 @@ namespace Dafuwon
             L(p, "世界大富翁", 38, UK.Gold, FontStyle.Bold, TextAnchor.MiddleCenter);
             L(p, "3D 連線版", 16, UK.Dim, FontStyle.Normal, TextAnchor.MiddleCenter);
             UK.Space(p, 6);
-            L(p, "伺服器位址（先用 node server.js 啟動）", 14, UK.Dim);
+            L(p, "伺服器位址（預設是官方伺服器，一般玩家不用改）", 14, UK.Dim);
             UK.Input(p, inServer, 100, v => inServer = v, 34f);
             L(p, "玩家 ID（最多 10 字）", 14, UK.Dim);
             UK.Input(p, inName, 10, v => inName = v, 34f);
             UK.Space(p, 8);
             if (!gc.Connected)
             {
-                B(p, "連線", () => gc.Connect(inServer, inName), BtnStyle.Primary, 46f, -1f, 20);
-                L(p, "尚未連線", 14, UK.Dim);
+                bool busy = !string.IsNullOrEmpty(gc.ConnStatus);
+                if (!busy) B(p, "連線", () => gc.Connect(inServer, inName), BtnStyle.Primary, 46f, -1f, 20);
+                else B(p, "取消", () => gc.Disconnect(), BtnStyle.Normal, 46f, -1f, 20);
+                L(p, busy ? gc.ConnStatus : "尚未連線", 15, busy ? UK.Gold : UK.Dim);
             }
             else
             {
                 L(p, "已連線。建立房間，或輸入 4 位數房號加入。", 14, UK.Dim);
                 var create = B(p, "建立房間", () =>
                 {
-                    gc.PlayerName = (inName ?? "").Trim(); PlayerPrefs.SetString("wm_name", gc.PlayerName);
+                    gc.PlayerName = (inName ?? "").Trim(); PlayerPrefs.SetString("wm_name", gc.PlayerName); PlayerPrefs.Save();
                     gc.Tx(new JObject { ["t"] = "create", ["name"] = gc.PlayerName });
                 }, BtnStyle.Primary, 44f, -1f, 20);
                 create.interactable = !string.IsNullOrEmpty((inName ?? "").Trim());
@@ -300,7 +305,7 @@ namespace Dafuwon
                 UK.Input(row, inCode, 4, v => inCode = v, 36f, 120f);
                 var join = B(row, "加入房間", () =>
                 {
-                    gc.PlayerName = (inName ?? "").Trim(); PlayerPrefs.SetString("wm_name", gc.PlayerName);
+                    gc.PlayerName = (inName ?? "").Trim(); PlayerPrefs.SetString("wm_name", gc.PlayerName); PlayerPrefs.Save();
                     gc.Tx(new JObject { ["t"] = "join", ["name"] = gc.PlayerName, ["code"] = (inCode ?? "").Trim() });
                 }, BtnStyle.Normal, 36f);
                 join.interactable = !string.IsNullOrEmpty((inName ?? "").Trim());

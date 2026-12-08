@@ -131,8 +131,11 @@ namespace Dafuwon
         bool chestOn, skullOn;
 
         // ================= 初始化：鏡頭、燈光 =================
+        GameSnap lastSnap; List<SeatInfo> lastSeats; int seenPieceVer;
+
         void Awake()
         {
+            PieceCatalog.Host = this;
             HoverTile = -1;
             modelYaw = PlayerPrefs.GetFloat("wm_modelyaw", -90f);
             cam = Camera.main;
@@ -188,7 +191,7 @@ namespace Dafuwon
             chestGo = null; skullGo = null; chestRing = null; skullRing = null; chestText = null;
             chestOn = false; skullOn = false;
             HoverTile = -1; lastHover = -1; followIdx = -1;
-            diceGo = null; diceRoot = null; diceT0 = -100f; lastRollSeq = -1;
+            diceGo = null; diceRoot = null; diceT0 = -100f; lastRollSeq = -1; lastSnap = null; lastSeats = null;
             confettiShown = false; confettiUntil = 0f; aucShot = false; prevSkull = -1; prevChest = -1;
             shotUntil = 0f; shakeUntil = 0f;
         }
@@ -535,6 +538,7 @@ namespace Dafuwon
                     SetSub(tv, tv.def.sub ?? "", new Color(0.10f, 0.12f, 0.20f));
                 }
             }
+            lastSnap = s; lastSeats = seats;
             UpdateTokens(s, seats);
             UpdateMarkers(s, r);
             if (!IsDemo) UpdateEvents(s, r);
@@ -1269,6 +1273,13 @@ namespace Dafuwon
         // ================= 每幀 =================
         void Update()
         {
+            // WebGL：3D 角色／頭像是非同步下載的，下載完成就重新套用到棋子上
+            if (seenPieceVer != PieceCatalog.Version)
+            {
+                seenPieceVer = PieceCatalog.Version;
+                foreach (var tk in tokens) tk.applied = false;
+                if (lastSnap != null && lastSeats != null) UpdateTokens(lastSnap, lastSeats);
+            }
             float dt = Time.deltaTime;
             if (map != null)
             {
@@ -1387,7 +1398,7 @@ namespace Dafuwon
             if (!modelCache.TryGetValue(pic, out gm))
             {
                 gm = null;
-                try { gm = GlbLoader.Load(PieceCatalog.GlbPath(pic)); }
+                try { gm = GlbLoader.Load(PieceCatalog.GlbBytes(pic), PieceCatalog.GlbPath(pic)); }
                 catch (Exception e) { Debug.LogWarning("載入 3D 角色失敗（棋子 " + pic + "）：" + e.Message + "\n會改用 2D 圖片。"); }
                 modelCache[pic] = gm;
             }
