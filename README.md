@@ -50,12 +50,17 @@ git push
 - `https://你的網址.onrender.com/` → 2D 網頁版（或打包後的 3D 版），可直接玩。
 
 ## 三、做出 3D 網頁版（一鍵打包）
-1. 用 **Unity Hub** 安裝 Unity **2021.3 LTS 以上**，並勾選 **WebGL Build Support** 模組。
-2. Unity Hub → **Add → Add project from disk** → 選 `unity/DafuwonUnity`（第一次開會下載套件，要幾分鐘）。
-   已經有自己的 Unity 專案的話，把 `unity/DafuwonUnity/Assets/` 裡的內容（含 `Editor/`、`Plugins/`、`WebGLTemplates/`、`Resources/`、`Scripts/`、`link.xml`）複製進去覆蓋。
+適用 **Unity 6（6000.x）** 與 Unity 2021.3 LTS 以上。
+
+1. **Unity Hub → Installs**，找到你的 Unity 版本，按右邊齒輪 → **Add modules** → 勾選 **Web Build Support**（Unity 2021 叫 *WebGL Build Support*）→ Install。
+2. Hub → **Add → Add project from disk** → 選 `unity/DafuwonUnity`。
+   - Hub 會提示專案版本和你安裝的不同（專案記錄的是 6000.0.58f2），在該專案的 **Editor Version** 下拉選你已安裝的 Unity 6，再開啟；跳出升級／變更版本視窗就按 **Continue**。
+   - 第一次開啟會下載套件，要幾分鐘；跳出「Enter Safe Mode」選 **Ignore**。
+   - 如果專案打不開，改成：用 Hub **New project** 建立一個 3D 專案，把 `unity/DafuwonUnity/Assets/` 裡的內容整個複製進去；再用 Package Manager 的 **Add package by name** 加入 `com.unity.nuget.newtonsoft-json`。
 3. （可選）3D 角色模型放 `Assets/StreamingAssets/3D/<資料夾>/`，只留跑步的 `.glb` 和 `.png`。**沒放也能玩**，棋子會用 2D 圖。模型授權請自行確認。
-4. Unity 選單 **大富翁 → 打包網頁版（WebGL）→ server/public**，按「開始」。第一次要 5～15 分鐘。
-   它會自動建立場景、套用 WebGL 設定（Gzip 壓縮、模板、精簡程式碼），並把結果放進 `server/public/`。
+4. Unity 選單 **大富翁 → 打包網頁版（WebGL）→ server/public**，按「開始」。
+   - **Unity 6 第一次可能先跳出「需要重新啟動 Unity」**：程式需要舊版的 Input，工具會自動把 *Active Input Handling* 改成 *Both*，按「重新啟動」，Unity 重開後**再執行一次同一個選單**。
+   - 第一次打包要 5～15 分鐘。它會自動建立場景、套用 WebGL 設定（Gzip 壓縮、模板、精簡程式碼），並把結果放進 `server/public/`。
 5. （可選）本機試玩：
    ```bash
    cd server
@@ -64,7 +69,16 @@ git push
    ```
 6. `git add .`、`git commit`、`git push` → Render 自動重新部署 → 網址 `/` 變成 3D 版。
 
-> 如果選單沒出現：Unity 的 Console 有紅色編譯錯誤，把訊息貼給我。
+### 選單沒出現／打包失敗？手動打包（Unity 6）
+1. **File → Build Profiles**，左邊平台選 **Web**，按 **Switch Platform**。
+2. 場景：**File → New Scene**（Empty）→ **GameObject → Create Empty** → 把 `Assets/Scripts/GameController.cs` 拖到它上面 → 存成 `Assets/Scenes/Main`；回 Build Profiles 按 **Open Scene List → Add Open Scenes**。
+3. **Edit → Project Settings → Player**：
+   - **Other Settings → Active Input Handling：Both**（Unity 會要求重啟）。
+   - **Resolution and Presentation → WebGL Template：Dafuwon**。
+   - **Publishing Settings → Compression Format：Gzip**，**Decompression Fallback** 取消勾選。
+4. Build Profiles 按 **Build**，輸出資料夾選 `server/public`。
+
+> 兩種方式都沒成功，把 Unity **Console 的紅色訊息**貼給我。
 
 ## 四、玩家怎麼玩
 1. 打開 Render 網址。

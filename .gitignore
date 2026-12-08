@@ -1,0 +1,20 @@
+node_modules/
+.DS_Store
+Thumbs.db
+# Unity 自動產生的資料夾與檔案
+unity/**/[Ll]ibrary/
+unity/**/[Tt]emp/
+unity/**/[Ll]ogs/
+unity/**/[Oo]bj/
+unity/**/[Bb]uild/
+unity/**/[Bb]uilds/
+unity/**/[Uu]ser[Ss]ettings/
+unity/**/MemoryCaptures/
+*.csproj
+*.sln
+*.pidb
+*.suo
+*.user
+# 3D 角色模型（約 45MB）：授權確認可以再散布之前，不放進公開 repo
+unity/**/StreamingAssets/3D/
+unity/**/StreamingAssets/3D.meta

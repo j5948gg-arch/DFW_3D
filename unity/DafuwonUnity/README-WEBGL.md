@@ -15,7 +15,8 @@
 ## 最快的方法：一鍵打包
 用 Unity 開啟專案後，選單 **大富翁 → 打包網頁版（WebGL）→ server/public**，會自動完成下面所有設定並把結果放進 `server/public/`。想了解細節、或要手動打包，看下面。
 
-## 打包步驟（手動，Unity 2021.3 LTS 以上）
+## 打包步驟（手動）
+適用 Unity 6 與 2021.3 LTS 以上。Unity 6 的「Build Settings」叫 **Build Profiles**，平台名稱叫 **Web**；其餘設定位置相同。另外 Unity 6 的 **Active Input Handling 必須設成 Both**（程式使用舊版 Input）。
 1. Unity Hub 裡為該版本安裝 **WebGL Build Support** 模組。
 2. 把這個資料夾的 `Assets/` 內容（`Scripts`、`Resources`、`Plugins`、`WebGLTemplates`、`link.xml`）複製進你的 Unity 專案，有重複的檔案直接覆蓋。
 3. 3D 角色：放到 `Assets/StreamingAssets/3D/<角色資料夾>/`，每個資料夾只要留「跑步」的 `.glb`（檔名含 `run` 或 `running`）和 `.png`，**`*_rigged.glb` 刪掉**（12 位合計約 46MB）。
@@ -37,7 +38,7 @@
 9. 推上 GitHub，Render 會自動重新部署（見最上層 README）。
 
 ## 已知限制
-- 支援桌面版 Chrome、Edge、Firefox、Safari；**手機瀏覽器 Unity 官方不支援**，可能會很卡或無法操作。
+- 支援桌面版 Chrome、Edge、Firefox、Safari。Unity 6 對手機瀏覽器有初步支援，但這個遊戲的操作（右鍵拖曳、滾輪、鍵盤）是為電腦設計的，手機上無法正常玩。
 - 第一次載入要下載遊戲本體（約 15～30MB），之後瀏覽器會快取。
 - 切到別的分頁時瀏覽器會暫停畫面，連線仍會持續收訊息；離開太久（超過 20 秒）伺服器會讓 AI 代打。
 - 鍵盤：`Q`/`E` 轉視角、`WASD` 平移、`R` 重置、`F` 跟隨；這些和桌面版相同。

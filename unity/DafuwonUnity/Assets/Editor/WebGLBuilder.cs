@@ -2,6 +2,7 @@
 using System;
 using System.IO;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -29,6 +30,15 @@ namespace Dafuwon.EditorTools
             if (!EditorUtility.DisplayDialog("打包網頁版",
                 "會把結果放進：\n" + outDir + "\n\n裡面舊的 Build、StreamingAssets、index.html 會被取代。\n第一次打包要 5～15 分鐘，請不要關閉 Unity。",
                 "開始", "取消")) return;
+
+            if (FixInputHandling())
+            {
+                if (EditorUtility.DisplayDialog("需要重新啟動 Unity",
+                    "已把 Active Input Handling 改成「Both」（程式需要舊版 Input）。\n這項設定要重新啟動 Unity 才會生效。\n\n按「重新啟動」後，再執行一次打包選單即可。",
+                    "重新啟動", "稍後自己重啟"))
+                    EditorApplication.OpenProject(Directory.GetCurrentDirectory());
+                return;
+            }
 
             try
             {
@@ -89,23 +99,30 @@ namespace Dafuwon.EditorTools
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;    // 伺服器會自動加 Content-Encoding
             PlayerSettings.WebGL.decompressionFallback = false;
             PlayerSettings.WebGL.dataCaching = true;
-            PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.WebGL, ManagedStrippingLevel.Low);
+            PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.WebGL, ManagedStrippingLevel.Low);
             PlayerSettings.runInBackground = true;
             PlayerSettings.defaultWebScreenWidth = 1280;
             PlayerSettings.defaultWebScreenHeight = 720;
             PlayerSettings.productName = "世界大富翁";
-            // 舊版 Input（程式用的是 UnityEngine.Input）：0 = Old, 1 = New, 2 = Both
+        }
+
+        // 程式使用舊的 UnityEngine.Input。Unity 6 新專案預設只開「新 Input System」，會在執行時出錯，
+        // 所以要改成 Both（2）。這項設定要重新啟動 Unity 才會生效。回傳 true = 剛剛改了、需要重啟。
+        static bool FixInputHandling()
+        {
             try
             {
                 var assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
-                if (assets != null && assets.Length > 0)
-                {
-                    var so = new SerializedObject(assets[0]);
-                    var p = so.FindProperty("activeInputHandler");
-                    if (p != null && p.intValue == 1) { p.intValue = 2; so.ApplyModifiedPropertiesWithoutUndo(); }
-                }
+                if (assets == null || assets.Length == 0) return false;
+                var so = new SerializedObject(assets[0]);
+                var p = so.FindProperty("activeInputHandler");
+                if (p == null || p.intValue != 1) return false;   // 0 = 舊版、2 = 兩者都開：不用改
+                p.intValue = 2;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.SaveAssets();
+                return true;
             }
-            catch { }
+            catch { return false; }
         }
 
         static void CopyDir(string src, string dst)
